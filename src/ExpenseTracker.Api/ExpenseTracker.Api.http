@@ -1,0 +1,30 @@
+@baseUrl = http://localhost:5080
+@token = PUT_JWT_TOKEN_HERE
+@groupId = PUT_GROUP_GUID_HERE
+
+### Register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{ "email": "alex@example.com", "password": "Password123", "displayName": "Alex" }
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "alex@example.com", "password": "Password123" }
+
+### Create group
+POST {{baseUrl}}/api/groups
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Weekend trip", "memberEmails": [] }
+
+### List groups
+GET {{baseUrl}}/api/groups
+Authorization: Bearer {{token}}
+
+### Group balances
+GET {{baseUrl}}/api/groups/{{groupId}}/balances
+Authorization: Bearer {{token}}
