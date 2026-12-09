@@ -17,9 +17,14 @@ public class ExpenseDbContext(DbContextOptions<ExpenseDbContext> options) : Iden
     {
         base.OnModelCreating(builder);
         builder.Entity<ExpenseGroup>().Property(x => x.Name).HasMaxLength(100).IsRequired();
+        builder.Entity<ExpenseGroup>().Property(x => x.Currency).HasMaxLength(3).HasDefaultValue("UAH").IsRequired();
         builder.Entity<GroupMember>().HasIndex(x => new { x.GroupId, x.UserId }).IsUnique();
         builder.Entity<GroupMember>().HasOne(x => x.Group).WithMany(x => x.Members).HasForeignKey(x => x.GroupId).OnDelete(DeleteBehavior.Cascade);
         builder.Entity<SharedExpense>().Property(x => x.Amount).HasPrecision(18, 2);
+        builder.Entity<SharedExpense>().Property(x => x.OriginalAmount).HasPrecision(18, 2).HasDefaultValue(0m);
+        builder.Entity<SharedExpense>().Property(x => x.OriginalCurrency).HasMaxLength(3).HasDefaultValue("UAH").IsRequired();
+        builder.Entity<SharedExpense>().Property(x => x.ExchangeRate).HasPrecision(18, 6).HasDefaultValue(1m);
+        builder.Entity<SharedExpense>().Property(x => x.RateDate).HasDefaultValueSql("'0001-01-01'");
         builder.Entity<SharedExpense>().HasOne(x => x.Group).WithMany(x => x.Expenses).HasForeignKey(x => x.GroupId).OnDelete(DeleteBehavior.Cascade);
         builder.Entity<ExpenseShare>().Property(x => x.Amount).HasPrecision(18, 2);
         builder.Entity<ExpenseShare>().HasOne(x => x.Expense).WithMany(x => x.Shares).HasForeignKey(x => x.ExpenseId).OnDelete(DeleteBehavior.Cascade);

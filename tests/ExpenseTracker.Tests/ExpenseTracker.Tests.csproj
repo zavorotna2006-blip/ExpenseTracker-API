@@ -1,1 +1,13 @@
-<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../../src/ExpenseTracker.Domain/ExpenseTracker.Domain.csproj"/><ProjectReference Include="../../src/ExpenseTracker.Application/ExpenseTracker.Application.csproj"/></ItemGroup><ItemGroup><PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1"/><PackageReference Include="NUnit" Version="4.4.0"/><PackageReference Include="NUnit3TestAdapter" Version="5.1.0"/></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/ExpenseTracker.Domain/ExpenseTracker.Domain.csproj" />
+    <ProjectReference Include="../../src/ExpenseTracker.Application/ExpenseTracker.Application.csproj" />
+    <ProjectReference Include="../../src/ExpenseTracker.Infrastructure/ExpenseTracker.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="NUnit" Version="4.4.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="5.1.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="9.0.11" />
+  </ItemGroup>
+</Project>

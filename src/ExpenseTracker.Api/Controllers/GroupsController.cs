@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using ExpenseTracker.Application.DTOs;
+using ExpenseTracker.Application.Contracts;
 using ExpenseTracker.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -47,5 +48,6 @@ public class GroupsController(ExpenseService service) : ControllerBase
         catch (ArgumentException ex) { return BadRequest(new { error = ex.Message }); }
         catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
         catch (UnauthorizedAccessException ex) { return StatusCode(403, new { error = ex.Message }); }
+        catch (ExchangeRateUnavailableException ex) { return StatusCode(503, new { error = ex.Message }); }
     }
 }
