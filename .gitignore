@@ -6,3 +6,11 @@ obj/
 *.db-shm
 *.db-wal
 TestResults/
+
+.env
+.env.*
+!.env.example
+appsettings.*.json
+secrets.json
+*.user
+*.suo

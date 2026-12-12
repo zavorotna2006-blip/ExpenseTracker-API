@@ -17,4 +17,9 @@ public class SharedExpense
     public string PaidByUserId { get; set; } = string.Empty;
     public DateTime OccurredAtUtc { get; set; } = DateTime.UtcNow;
     public ICollection<ExpenseShare> Shares { get; set; } = new List<ExpenseShare>();
+
+    // Receipt metadata
+    public string? ReceiptKey { get; set; }
+    public string? ReceiptContentType { get; set; }
+    public string? ReceiptFileName { get; set; }
 }
